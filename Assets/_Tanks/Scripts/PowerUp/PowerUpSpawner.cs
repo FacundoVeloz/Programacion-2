@@ -13,16 +13,16 @@ namespace Tanks.Complete
 
         private void Start()
         {
-            // Spawn a random power up when the game starts.
+            
             SpawnRandomPowerUp();
         }
 
         private void SpawnRandomPowerUp()
         {
-            // Ensure there are power ups available to spawn.
+            
             if (m_PowerUps.Length > 0)
             {
-                // Instantiates a random power up from the power ups array
+               
                 int randomNumber = Random.Range(0, m_PowerUps.Length);
                 Vector3 positionToSpawn = transform.position;
                 positionToSpawn.y = 1.09f;
@@ -31,7 +31,7 @@ namespace Tanks.Complete
             }
         }
 
-        // Called when a power up is collected, starting a respawn timer.
+       
         public void CollectPowerUp()
         {
             StartCoroutine(RespawnPowerUp());
@@ -39,7 +39,7 @@ namespace Tanks.Complete
 
         private IEnumerator RespawnPowerUp()
         {
-            // Wait for the cooldown time then spawns a power up.
+            
             yield return new WaitForSeconds(m_RespawnCooldown);
             SpawnRandomPowerUp();
         }

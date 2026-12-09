@@ -16,7 +16,7 @@ namespace Tanks.Complete
 
         private void OnEnable()
         {
-            // gets references of the fields
+    
             powerUpType = serializedObject.FindProperty("m_PowerUpType");
             durationTime = serializedObject.FindProperty("m_DurationTime");
             collectFX = serializedObject.FindProperty("m_CollectFX");
@@ -32,11 +32,11 @@ namespace Tanks.Complete
         {
             serializedObject.Update();
 
-            // Shows the power up type and duration time
+            
             EditorGUILayout.PropertyField(powerUpType);
             EditorGUILayout.PropertyField(collectFX);
 
-            // Shows  the fields of the selected type
+         
             PowerUp.PowerUpType selectedType = (PowerUp.PowerUpType)powerUpType.enumValueIndex;
 
             switch (selectedType)

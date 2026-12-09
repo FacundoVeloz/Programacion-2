@@ -4,18 +4,18 @@ using UnityEngine.SceneManagement;
 public class GameOverManager : MonoBehaviour
 {
     [Header("Paneles de Game Over")]
-    public GameObject winPanel;       // Panel que aparece al ganar
-    public GameObject losePanel;      // Panel que aparece al perder
+    public GameObject winPanel;      
+    public GameObject losePanel;      
 
     [Header("Referencias de juego")]
-    public Health playerHealth;       // Script de vida del jugador
+    public Health playerHealth;       
 
     private bool gameEnded = false;
     public bool IsGameEnded => gameEnded;
 
     void Start()
     {
-        // Al inicio los paneles deben estar ocultos
+       
         if (winPanel != null) winPanel.SetActive(false);
         if (losePanel != null) losePanel.SetActive(false);
 
@@ -30,7 +30,7 @@ public class GameOverManager : MonoBehaviour
     {
         if (gameEnded) return;
 
-        // Revisar derrota
+      
         if (playerHealth != null && playerHealth.CurrentHealth <= 0)
         {
             ShowLosePanel();
@@ -38,7 +38,7 @@ public class GameOverManager : MonoBehaviour
             return;
         }
 
-        // Revisar victoria: no quedan enemigos
+       
         if (GameObject.FindGameObjectsWithTag("Enemy").Length == 0)
         {
             ShowWinPanel();
@@ -46,11 +46,11 @@ public class GameOverManager : MonoBehaviour
         }
     }
 
-    // ------------------ PANELES ------------------
+    
     public void ShowWinPanel()
     {
         if (winPanel != null) winPanel.SetActive(true);
-        Time.timeScale = 0f; // Pausa el juego
+        Time.timeScale = 0f; 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -58,12 +58,12 @@ public class GameOverManager : MonoBehaviour
     public void ShowLosePanel()
     {
         if (losePanel != null) losePanel.SetActive(true);
-        Time.timeScale = 0f; // Pausa el juego
+        Time.timeScale = 0f; 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
-    // ------------------ BOTONES ------------------
+    
     public void LoadMainMenu()
     {
         Time.timeScale = 1f;

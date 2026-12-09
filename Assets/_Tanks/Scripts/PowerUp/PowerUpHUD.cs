@@ -17,30 +17,26 @@ namespace Tanks.Complete
 
         private void Update()
         {
-            // Checks that there is an active power up
+            
             if (m_HasActivePowerUp)
             {
-                // Rotates the PowerUpHUD
+               
                 transform.rotation = Quaternion.Euler(0, 100f * Time.time, 0);
-                // Checks that the power up is not time based (just EnhancedShell for now)
+               
                 if(m_ActivePowerUpHUD != m_EnhancedShellHUD)
                 {
-                    // If the display time hasn't run out, the time that has passed gets updated
+                  
                     if (m_DisplayTime > 0f)
                         m_DisplayTime -= Time.deltaTime;
 
-                    // If there is no display time left, this power up HUD gets disabled
+                   
                     else
                         DisableActiveHUD();
                 }
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="powerUpType">Type of the power up to activate.</param>
-        /// <param name="duration"> Time of displaying the power up HUD. This should coincide with the duration time of the power up.</param>
+        
         public void SetActivePowerUp(PowerUp.PowerUpType powerUpType, float duration)
         {
             switch (powerUpType)
@@ -74,9 +70,7 @@ namespace Tanks.Complete
             m_HasActivePowerUp = true;
         }
 
-        /// <summary>
-        /// Disables the Active Power Up HUD of the Tank.
-        /// </summary>
+        
         public void DisableActiveHUD()
         {
             m_ActivePowerUpHUD.SetActive(false);
