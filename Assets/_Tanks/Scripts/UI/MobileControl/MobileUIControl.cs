@@ -4,9 +4,7 @@ using UnityEngine.InputSystem.OnScreen;
 
 namespace Tanks.Complete
 {
-    // Handle on screen UI Control used for mobile platform. By default, will auto-disable itself when not on mobile
-    // Default execution is low to ensure it disable itself before any other script so other scripts can use its enabled
-    // status as a test to know if on a mobile platform or not.
+    
     [DefaultExecutionOrder(-90)]
     public class MobileUIControl : MonoBehaviour
     {
@@ -19,7 +17,7 @@ namespace Tanks.Complete
         
         private OnScreenControl m_Control;
 
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
+       
         void Awake()
         {
             Instance = this;
@@ -33,7 +31,7 @@ namespace Tanks.Complete
 
         public void Show()
         {
-            // On non mobile platform with the auto disable, we cannot show it
+           
             if (AutoDisableOnNonMobilePlatform && !Application.isMobilePlatform)
             {
                 return;
